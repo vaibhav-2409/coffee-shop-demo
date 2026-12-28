@@ -194,7 +194,7 @@ function Detail({ item, onClose, onAdd }) {
       <motion.div className="modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true"
         initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={{ duration: 0.45, ease }}>
         <button className="modal__x" onClick={onClose} aria-label="Close">×</button>
-        <motion.div layoutId={`cup-${item.id}`} className="modal__art"><Cup {...item} size={200} /></motion.div>
+        <motion.div layoutId={`cup-${item.id}`} className="modal__art"><Cup {...item} size={200} steam={item.cat !== 'Cold'} /></motion.div>
         <div>
           <p className="eyebrow">{item.cat}</p>
           <h3>{item.name}</h3>
